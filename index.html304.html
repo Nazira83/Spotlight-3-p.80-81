@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 (Pages 80-81): UK & Russia — 20 Games</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --accent-uk: #2563eb;
+    --accent-ru: #d946ef;
+    --accent-coral: #e11d48;
+    --gold: #f59e0b;
+    --gold-soft: #fef3c7;
+    --mint: #059669;
+    --mint-soft: #d1fae5;
+    --plum: #7c3aed;
+    --bg-main: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 50%, #fce7f3 100%);
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --border-soft: #93c5fd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    min-height: 100vh;
+    color: var(--text-main);
+    padding-bottom: 50px;
+  }
+
+  .top-bar {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 16px rgba(30, 58, 138, 0.14);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid #3b82f6;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #1d4ed8;
+  }
+
+  .stats-panel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge-stat {
+    background: var(--gold-soft);
+    border: 2px solid var(--gold);
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 0 #d97706;
+  }
+
+  .btn-tool {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.12s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffffff;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.18);
+  }
+
+  .btn-tool:hover { filter: brightness(1.07); }
+  .btn-tool:active { transform: translateY(1px); }
+  .btn-music { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+  .btn-facts { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+  .btn-cheat { background: linear-gradient(135deg, #0284c7, #2563eb); }
+  .btn-gift { background: linear-gradient(135deg, #059669, #10b981); }
+  .btn-cert { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+
+  .container {
+    max-width: 1080px;
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+
+  .progress-wrap {
+    background: #bfdbfe;
+    border-radius: 30px;
+    padding: 4px;
+    margin-bottom: 18px;
+    border: 2px solid #60a5fa;
+  }
+  .progress-bar {
+    height: 22px;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #3b82f6, #f59e0b);
+    border-radius: 20px;
+    transition: width 0.45s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    min-width: 44px;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .game-tab {
+    background: var(--card-bg);
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.08);
+  }
+
+  .game-tab:hover { border-color: #3b82f6; transform: translateY(-2px); }
+  .game-tab.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
+  }
+  .game-tab.completed {
+    background: var(--mint-soft);
+    border-color: var(--mint);
+  }
+
+  .game-tab .num {
+    display: inline-block;
+    background: var(--accent-uk);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 4px;
+  }
+  .game-tab.ru-theme .num { background: var(--accent-coral); }
+  .game-tab .icon { font-size: 1.75rem; display: block; margin-bottom: 3px; }
+  .game-tab .title { font-weight: 700; font-size: 0.86rem; color: var(--text-main); line-height: 1.25; }
+  .game-tab .stars-mini { font-size: 0.82rem; margin-top: 4px; font-weight: 800; color: #b45309; }
+
+  .stage {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 10px 28px rgba(30, 58, 138, 0.12);
+    border: 3px solid #60a5fa;
+    min-height: 360px;
+  }
+
+  .stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stage-title {
+    font-weight: 800;
+    font-size: 1.32rem;
+    color: #1e40af;
+  }
+
+  .speak-btn {
+    background: #dbeafe;
+    border: 2px solid #3b82f6;
+    color: #1d4ed8;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .speak-btn:hover { background: #bfdbfe; }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .opt-btn {
+    background: #f8fafc;
+    border: 2px solid #93c5fd;
+    border-radius: 14px;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    box-shadow: 0 3px 0 #93c5fd;
+  }
+
+  .opt-btn:hover { background: #eff6ff; border-color: #2563eb; }
+  .opt-btn.correct { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; box-shadow: 0 3px 0 #059669 !important; }
+  .opt-btn.wrong { background: #ffe4e6 !important; border-color: #e11d48 !important; color: #9f1239 !important; animation: shake 0.35s; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .question-box {
+    background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+    border-left: 5px solid #2563eb;
+    padding: 15px 18px;
+    border-radius: 14px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1e293b;
+  }
+
+  .word-bank, .answer-zone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 56px;
+    padding: 12px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .answer-zone {
+    background: #fef3c7;
+    border: 2px dashed #f59e0b;
+  }
+  .word-bank {
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+  }
+  .chip {
+    background: #ffffff;
+    border: 2px solid #3b82f6;
+    color: #1d4ed8;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #3b82f6;
+  }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .memory-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .mem-card {
+    height: 84px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+    border: 2px solid #1d4ed8;
+    box-shadow: 0 3px 0 #1e3a8a;
+  }
+  .mem-card.flipped, .mem-card.matched {
+    background: #fef3c7;
+    color: var(--text-main);
+    border: 2px solid #f59e0b;
+    box-shadow: 0 3px 0 #d97706;
+  }
+  .mem-card.matched {
+    background: var(--mint-soft);
+    border-color: var(--mint);
+    color: #065f46;
+    box-shadow: 0 3px 0 #059669;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 14px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: 22px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    border: 3px solid #3b82f6;
+    position: relative;
+  }
+
+  .close-modal {
+    position: sticky;
+    top: 0;
+    float: right;
+    background: #e11d48;
+    color: white;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.94rem;
+  }
+  .cheat-table th, .cheat-table td {
+    border: 1px solid #bfdbfe;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .cheat-table th { background: #dbeafe; color: #1e40af; }
+
+  .cert-paper {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 6px double #f59e0b;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .cert-paper h2 {
+    font-size: 1.75rem;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+  }
+  .cert-input {
+    border: none;
+    border-bottom: 2px solid #e11d48;
+    background: transparent;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.35rem;
+    text-align: center;
+    color: #be123c;
+    width: 85%;
+    margin: 10px 0;
+    outline: none;
+  }
+
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .gift-item {
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    background: #f8fafc;
+  }
+  .gift-item.unlocked {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    cursor: pointer;
+  }
+
+  .action-btn {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 3px 0 #1d4ed8;
+  }
+  .action-btn:hover { filter: brightness(1.07); }
+
+  .fact-card {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .fact-card.ru {
+    background: #fff1f2;
+    border-left-color: #e11d48;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certModal, #certModal * { visibility: visible; }
+    #certModal { position: absolute; left: 0; top: 0; background: white; width: 100%; }
+    .close-modal, .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand">🇬🇧🇷🇺 Spotlight 3: UK &amp; Russia (20 игр)</div>
+  <div class="stats-panel">
+    <div class="badge-stat">⭐ <span id="starCount">0</span> / 600</div>
+    <button class="btn-tool btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+    <button class="btn-tool btn-facts" onclick="openModal('factsModal')">🌍 О странах</button>
+    <button class="btn-tool btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+    <button class="btn-tool btn-gift" onclick="openModal('giftModal')">🎁 Сундук</button>
+    <button class="btn-tool btn-cert" onclick="openModal('certModal')">🏆 Сертификат</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar">0%</div>
+  </div>
+  <div class="games-grid" id="gamesMenu"></div>
+  <div class="stage" id="gameStage"></div>
+</div>
+
+<!-- МОДАЛКА: ИНТЕРЕСНЫЕ ФАКТЫ О ДВУХ СТРАНАХ -->
+<div class="modal-overlay" id="factsModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('factsModal')">✕</button>
+    <h2 style="color:#1d4ed8; margin-bottom:14px;">🌍 Интересные факты о Великобритании и России</h2>
+
+    <h3 style="color:#2563eb; margin:12px 0 8px;">🇬🇧 The United Kingdom (Соединённое Королевство)</h3>
+    <div class="fact-card"><b>1. Четыре страны под одной крышей:</b> В состав UK входят Англия (England), Шотландия (Scotland), Уэльс (Wales) и Северная Ирландия (Northern Ireland).</div>
+    <div class="fact-card"><b>2. Флаг Юнион Джек (Union Jack):</b> Его цвета — красный, белый и синий (red, white and blue). Он объединяет кресты трёх святых покровителей.</div>
+    <div class="fact-card"><b>3. Национальное животное — лев (Lion):</b> Лев символизирует смелость, силу и королевскую власть.</div>
+    <div class="fact-card"><b>4. Колесо обозрения London Eye:</b> Высота — 135 метров! За 30 минут кабинка делает полный круг, а с вершины видно Лондон на 40 км вокруг.</div>
+    <div class="fact-card"><b>5. Лондонский зоопарк (London Zoo):</b> Открылся в 1828 году и является старейшим научным зоопарком в мире.</div>
+    <div class="fact-card"><b>6. Букингемский дворец (Buckingham Palace):</b> Главная резиденция британского короля, где насчитывается 775 комнат.</div>
+
+    <h3 style="color:#e11d48; margin:16px 0 8px;">🇷🇺 Russia (Россия)</h3>
+    <div class="fact-card ru"><b>1. Самая большая страна на планете:</b> Россия расположена сразу в двух частях света — в Европе и в Азии.</div>
+    <div class="fact-card ru"><b>2. 11 часовых поясов (11 time zones):</b> Когда в Москве полдень, на Дальнем Востоке уже вечер.</div>
+    <div class="fact-card ru"><b>3. Столица — Москва (Moscow):</b> Основана в 1147 году. Московский Кремль — крупнейшая действующая крепость в Европе.</div>
+    <div class="fact-card ru"><b>4. Главный праздник — День России (Russia Day):</b> Отмечается ежегодно 12 июня (12 June).</div>
+    <div class="fact-card ru"><b>5. Озеро Байкал:</b> Самое глубокое озеро в мире (1642 метра), в нём хранится пятая часть всей пресной воды Земли.</div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ШПАРГАЛКА НА РУССКОМ ЯЗЫКЕ -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('cheatModal')">✕</button>
+    <h2 style="color:#1d4ed8; margin-bottom:8px;">📖 Шпаргалка на русском языке (Стр. 80–81)</h2>
+    <p style="margin-bottom:10px; color:#475569;">Нажми <b>🔊</b>, чтобы послушать слово на английском языке.</p>
+    <table class="cheat-table">
+      <thead>
+        <tr>
+          <th>Английское слово / фраза</th>
+          <th>Произношение</th>
+          <th>Перевод на русский</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>The United Kingdom (the UK)</b> <button class="speak-btn" onclick="speak('The United Kingdom')">🔊</button></td><td>[ðə juːˈnaɪtɪd ˈkɪŋdəm]</td><td>Соединённое Королевство</td></tr>
+        <tr><td><b>England, Scotland, Wales, Northern Ireland</b> <button class="speak-btn" onclick="speak('England, Scotland, Wales, Northern Ireland')">🔊</button></td><td>[ˈɪŋɡlənd, ˈskɒtlənd, weɪlz, ˈnɔːðən ˈaɪələnd]</td><td>Англия, Шотландия, Уэльс, Северная Ирландия</td></tr>
+        <tr><td><b>national flag / Union Jack</b> <button class="speak-btn" onclick="speak('national flag, Union Jack')">🔊</button></td><td>[ˈnæʃnəl flæɡ / ˈjuːnjən dʒæk]</td><td>национальный флаг / Юнион Джек</td></tr>
+        <tr><td><b>head of the country / king</b> <button class="speak-btn" onclick="speak('head of the country, king')">🔊</button></td><td>[hed əv ðə ˈkʌntri / kɪŋ]</td><td>глава государства / король</td></tr>
+        <tr><td><b>national animal / lion</b> <button class="speak-btn" onclick="speak('national animal, lion')">🔊</button></td><td>[ˈnæʃnəl ˈænɪml / ˈlaɪən]</td><td>национальное животное / лев</td></tr>
+        <tr><td><b>soccer, rugby, cricket, golf</b> <button class="speak-btn" onclick="speak('soccer, rugby, cricket, golf')">🔊</button></td><td>[ˈsɒkə, ˈrʌɡbi, ˈkrɪkɪt, ɡɒlf]</td><td>футбол, регби, крикет, гольф</td></tr>
+        <tr><td><b>the London Eye</b> <button class="speak-btn" onclick="speak('the London Eye')">🔊</button></td><td>[ðə ˈlʌndən aɪ]</td><td>колесо обозрения «Лондонский глаз»</td></tr>
+        <tr><td><b>London Zoo</b> <button class="speak-btn" onclick="speak('London Zoo')">🔊</button></td><td>[ˈlʌndən zuː]</td><td>Лондонский зоопарк</td></tr>
+        <tr><td><b>Buckingham Palace</b> <button class="speak-btn" onclick="speak('Buckingham Palace')">🔊</button></td><td>[ˈbʌkɪŋəm ˈpælɪs]</td><td>Букингемский дворец</td></tr>
+        <tr><td><b>capital city / Moscow</b> <button class="speak-btn" onclick="speak('capital city, Moscow')">🔊</button></td><td>[ˈkæpɪtl ˈsɪti / ˈmɒskəʊ]</td><td>столица / Москва</td></tr>
+        <tr><td><b>national holiday / Russia Day</b> <button class="speak-btn" onclick="speak('national holiday, Russia Day')">🔊</button></td><td>[ˈnæʃnəl ˈhɒlədeɪ / ˈrʌʃə deɪ]</td><td>национальный праздник / День России</td></tr>
+        <tr><td><b>official language / Russian</b> <button class="speak-btn" onclick="speak('official language, Russian')">🔊</button></td><td>[əˈfɪʃl ˈlæŋɡwɪdʒ / ˈrʌʃn]</td><td>официальный язык / русский</td></tr>
+        <tr><td><b>time zones</b> <button class="speak-btn" onclick="speak('eleven time zones')">🔊</button></td><td>[taɪm zəʊnz]</td><td>часовые пояса (в России их 11)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ПОДАРОК / СУНДУК -->
+<div class="modal-overlay" id="giftModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('giftModal')">✕</button>
+    <h2 style="color:#1d4ed8; margin-bottom:8px;">🎁 Сундук с подарками</h2>
+    <p style="color:#475569;">Набирай звёзды в 20 играх и открывай все 6 сувениров!</p>
+    <div class="gift-grid" id="giftGrid"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: СЕРТИФИКАТ -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('certModal')">✕</button>
+    <div class="cert-paper">
+      <div style="font-size:2.1rem; margin-bottom:6px;">🇬🇧 👑 🏆 🐻 🇷🇺</div>
+      <h2>CERTIFICATE OF ACHIEVEMENT</h2>
+      <p style="font-size:1rem; color:#475569;">Настоящим сертификатом награждается:</p>
+      <input type="text" class="cert-input" placeholder="Впиши своё имя и фамилию">
+      <p style="font-size:1rem; margin-top:8px;">за успешное прохождение 20 интерактивных игр по теме<br><b>«Spotlight on the UK &amp; Spotlight on Russia» (стр. 80–81)</b></p>
+      <div style="margin:14px 0; font-size:1.3rem; font-weight:800; color:#b45309;">
+        Набрано звёзд: <span id="certStars">0</span> из 600 ⭐
+      </div>
+      <div style="font-weight:700; color:#1d4ed8;">Звание: <span id="certRank">Начинающий турист 🎒</span></div>
+      <button class="action-btn no-print" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.06) {
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function sfxWin() {
+  playTone(523.25, 0.12, 'triangle', 0.10);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.10), 110);
+  setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.12), 220);
+}
+
+function sfxWrong() {
+  playTone(196, 0.25, 'sawtooth', 0.07);
+}
+
+const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 523.25];
+let noteIdx = 0;
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (!musicPlaying) {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    musicTimer = setInterval(() => {
+      playTone(melodyNotes[noteIdx % melodyNotes.length], 0.35, 'sine', 0.04);
+      noteIdx++;
+    }, 450);
+  } else {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+  }
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+const TOTAL_GAMES = 20;
+const gameScores = Array(TOTAL_GAMES).fill(0);
+let currentGame = 0;
+
+const gamesMeta = [
+  { title: '1. Yes or No (UK)', icon: '🇬🇧', theme: 'uk' },
+  { title: '2. Лондон (Упр. 2)', icon: '🎡', theme: 'uk' },
+  { title: '3. О России (Упр. 1)', icon: '🇷🇺', theme: 'ru' },
+  { title: '4. Карточки Memory 1', icon: '🃏', theme: 'uk' },
+  { title: '5. Страны в UK', icon: '🗺️', theme: 'uk' },
+  { title: '6. Собери фразу 1', icon: '🧩', theme: 'ru' },
+  { title: '7. Спорт в Британии', icon: '⚽', theme: 'uk' },
+  { title: '8. Блиц-сравнение', icon: '⚖️', theme: 'ru' },
+  { title: '9. Аудио-угадайка 1', icon: '🎧', theme: 'uk' },
+  { title: '10. Экзамен гида', icon: '👑', theme: 'ru' },
+  { title: '11. Вставь слово (UK)', icon: '✍️', theme: 'uk' },
+  { title: '12. Вставь слово (RU)', icon: '📝', theme: 'ru' },
+  { title: '13. Найди лишнее', icon: '🔍', theme: 'uk' },
+  { title: '14. Карточки Memory 2', icon: '🎴', theme: 'ru' },
+  { title: '15. Собери фразу 2', icon: '🧱', theme: 'uk' },
+  { title: '16. Собери слово', icon: '🔤', theme: 'ru' },
+  { title: '17. Верю — не верю', icon: '🤔', theme: 'uk' },
+  { title: '18. Переводчик (RU→EN)', icon: '🌐', theme: 'ru' },
+  { title: '19. Аудио-угадайка 2', icon: '🔊', theme: 'uk' },
+  { title: '20. Супер-финал', icon: '🏆', theme: 'ru' }
+];
+
+function addStars(gameIdx, points) {
+  if (gameScores[gameIdx] < 30) {
+    gameScores[gameIdx] = Math.min(30, gameScores[gameIdx] + points);
+    updateTopUI();
+  }
+}
+
+function totalStars() {
+  return gameScores.reduce((a, b) => a + b, 0);
+}
+
+function updateTopUI() {
+  const total = totalStars();
+  document.getElementById('starCount').textContent = total;
+  document.getElementById('certStars').textContent = total;
+  const pct = Math.round((total / 600) * 100);
+  const bar = document.getElementById('progressBar');
+  bar.style.width = pct + '%';
+  bar.textContent = pct + '%';
+
+  let rank = 'Начинающий турист 🎒';
+  if (total >= 150) rank = 'Юный путешественник ✈️';
+  if (total >= 350) rank = 'Знаток двух культур 🌍';
+  if (total >= 540) rank = 'Гранд-магистр Spotlight 🏆';
+  document.getElementById('certRank').textContent = rank;
+
+  renderMenu();
+  renderGifts();
+}
+
+function renderMenu() {
+  const menu = document.getElementById('gamesMenu');
+  menu.innerHTML = gamesMeta.map((g, i) => `
+    <div class="game-tab ${g.theme === 'ru' ? 'ru-theme' : ''} ${i === currentGame ? 'active' : ''} ${gameScores[i] === 30 ? 'completed' : ''}" onclick="loadGame(${i})">
+      <span class="num">Игра ${i + 1}</span>
+      <span class="icon">${g.icon}</span>
+      <div class="title">${g.title}</div>
+      <div class="stars-mini">⭐ ${gameScores[i]} / 30</div>
+    </div>
+  `).join('');
+}
+
+function renderGifts() {
+  const total = totalStars();
+  const gifts = [
+    { req: 80, emoji: '🧸', name: 'Медвежонок Паддингтон' },
+    { req: 180, emoji: '🪆', name: 'Русская Матрёшка' },
+    { req: 300, emoji: '🚌', name: 'Лондонский Даблдекер' },
+    { req: 420, emoji: '🏰', name: 'Макет Кремля' },
+    { req: 520, emoji: '🦁', name: 'Королевский Лев' },
+    { req: 580, emoji: '👑', name: 'Корона Знатока' }
+  ];
+  document.getElementById('giftGrid').innerHTML = gifts.map(g => {
+    const ok = total >= g.req;
+    return `
+      <div class="gift-item ${ok ? 'unlocked' : ''}" onclick="${ok ? `alert('Поздравляем! Твой подарок: ${g.name}!')` : ''}">
+        <div style="font-size:2.5rem;">${ok ? g.emoji : '🔒'}</div>
+        <div style="font-weight:800; margin:6px 0; font-size:0.92rem;">${ok ? g.name : 'Закрыто'}</div>
+        <div style="font-size:0.8rem; color:#475569;">${ok ? 'Нажми, чтобы забрать!' : `Нужно ${g.req} ⭐`}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+let qStep = 0;
+
+function renderQuiz(gameIdx, heading, questions) {
+  const stage = document.getElementById('gameStage');
+  if (qStep >= questions.length) {
+    const nextIdx = (gameIdx + 1) % TOTAL_GAMES;
+    stage.innerHTML = `
+      <div style="text-align:center; padding:34px;">
+        <div style="font-size:3.5rem; margin-bottom:10px;">🎉</div>
+        <h2 style="color:#1d4ed8; margin-bottom:8px;">Игра пройдена!</h2>
+        <p style="font-size:1.1rem; margin-bottom:16px;">Заработано звёзд: <b>${gameScores[gameIdx]} / 30 ⭐</b></p>
+        <button class="action-btn" onclick="loadGame(${nextIdx})">Следующая игра ➡️</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = questions[qStep];
+  const safeSpeak = q.speakText.replace(/'/g, "\'");
+  stage.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title">${heading} (${qStep + 1}/${questions.length})</div>
+      <button class="speak-btn" onclick="speak('${safeSpeak}')">🔊 Озвучить</button>
+    </div>
+    <div class="question-box">${q.prompt}</div>
+    <div class="options-list">
+      ${q.options.map((opt, idx) => {
+        const cleanOpt = opt.replace(/^[A-C]\.\s*/, '').replace(/'/g, "\'");
+        return `<button class="opt-btn" onclick="checkQuizAnswer(this, ${gameIdx}, ${idx === q.correct}, '${cleanOpt}', ${questions.length})">${opt}</button>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function checkQuizAnswer(btn, gameIdx, isCorrect, text, totalQ) {
+  speak(text);
+  if (isCorrect) {
+    btn.classList.add('correct');
+    sfxWin();
+    const pts = Math.ceil(30 / totalQ);
+    addStars(gameIdx, pts);
+    setTimeout(() => {
+      qStep++;
+      loadGame(gameIdx, true);
+    }, 750);
+  } else {
+    btn.classList.add('wrong');
+    sfxWrong();
+  }
+}
+
+let memFlipped = [];
+let memMatched = 0;
+
+function renderMemoryGame(gameIdx, title, pairsList) {
+  const pairs = [...pairsList].sort(() => Math.random() - 0.5);
+  memFlipped = [];
+  memMatched = 0;
+
+  const stage = document.getElementById('gameStage');
+  stage.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title">${title}</div>
+      <span style="font-weight:700; color:#475569;">Открой все 6 пар!</span>
+    </div>
+    <div class="memory-grid">
+      ${pairs.map((p, i) => `
+        <div class="mem-card" id="mc_${i}" data-id="${p.id}" data-text="${p.text}" onclick="flipCard(${i}, ${gameIdx})">❓</div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function flipCard(idx, gameIdx) {
+  const el = document.getElementById('mc_' + idx);
+  if (el.classList.contains('flipped') || el.classList.contains('matched') || memFlipped.length === 2) return;
+
+  el.classList.add('flipped');
+  el.textContent = el.dataset.text;
+  memFlipped.push(el);
+
+  if (memFlipped.length === 2) {
+    const [a, b] = memFlipped;
+    if (a.dataset.id === b.dataset.id) {
+      a.classList.add('matched');
+      b.classList.add('matched');
+      sfxWin();
+      addStars(gameIdx, 5);
+      memMatched++;
+      memFlipped = [];
+      if (memMatched === 6) {
+        const nextIdx = (gameIdx + 1) % TOTAL_GAMES;
+        setTimeout(() => {
+          document.getElementById('gameStage').innerHTML = `
+            <div style="text-align:center; padding:34px;">
+              <div style="font-size:3.5rem;">🃏</div>
+              <h2 style="color:#1d4ed8; margin:10px 0;">Все 6 пар найдены! +30 ⭐</h2>
+              <button class="action-btn" onclick="loadGame(${nextIdx})">Следующая игра ➡️</button>
+            </div>
+          `;
+        }, 450);
+      }
+    } else {
+      sfxWrong();
+      setTimeout(() => {
+        a.classList.remove('flipped'); a.textContent = '❓';
+        b.classList.remove('flipped'); b.textContent = '❓';
+        memFlipped = [];
+      }, 700);
+    }
+  }
+}
+
+let sentIdx = 0;
+let chosenWords = [];
+let activeSentenceList = [];
+
+function renderSentenceGame(gameIdx, title, list) {
+  activeSentenceList = list;
+  const stage = document.getElementById('gameStage');
+  if (sentIdx >= list.length) {
+    const nextIdx = (gameIdx + 1) % TOTAL_GAMES;
+    stage.innerHTML = `
+      <div style="text-align:center; padding:34px;">
+        <div style="font-size:3.5rem;">🧩</div>
+        <h2 style="color:#1d4ed8; margin:10px 0;">Все предложения собраны! +30 ⭐</h2>
+        <button class="action-btn" onclick="loadGame(${nextIdx})">Следующая игра ➡️</button>
+      </div>
+    `;
+    return;
+  }
+  const item = list[sentIdx];
+  const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+  chosenWords = [];
+
+  stage.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title">${title} (${sentIdx + 1}/${list.length})</div>
+    </div>
+    <div class="question-box">Переведи на английский: «${item.ru}»</div>
+    <div class="answer-zone" id="ansZone"></div>
+    <div class="word-bank" id="wordBank">
+      ${shuffled.map((w, i) => `<button class="chip" id="wb_${i}" onclick="pickWord('${w.replace(/'/g, "\'")}', 'wb_${i}')">${w}</button>`).join('')}
+    </div>
+    <button class="action-btn" onclick="checkSentence(${gameIdx}, '${title.replace(/'/g, "\'")}')">Проверить ✅</button>
+    <button class="speak-btn" style="margin-left:10px;" onclick="renderSentenceGame(${gameIdx}, '${title.replace(/'/g, "\'")}', activeSentenceList)">Сбросить 🔄</button>
+  `;
+}
+
+function pickWord(word, btnId) {
+  speak(word);
+  document.getElementById(btnId).style.display = 'none';
+  chosenWords.push(word);
+  document.getElementById('ansZone').innerHTML = chosenWords.map(w => `<span class="chip">${w}</span>`).join('');
+}
+
+function checkSentence(gameIdx, title) {
+  const target = activeSentenceList[sentIdx].words.join(' ');
+  const user = chosenWords.join(' ');
+  if (target === user) {
+    sfxWin();
+    speak(target);
+    addStars(gameIdx, 10);
+    sentIdx++;
+    setTimeout(() => renderSentenceGame(gameIdx, title, activeSentenceList), 850);
+  } else {
+    sfxWrong();
+    alert('Попробуй ещё раз! Нажми «Сбросить» и проверь порядок слов.');
+  }
+}
+
+const scrambleWords = [
+  { word: 'MOSCOW', hint: 'Столица России' },
+  { word: 'LONDON', hint: 'Столица Великобритании' },
+  { word: 'RUSSIA', hint: 'Самая большая страна в мире' }
+];
+let scrIdx = 0;
+let scrChosen = [];
+
+function renderScrambleGame(gameIdx) {
+  const stage = document.getElementById('gameStage');
+  if (scrIdx >= scrambleWords.length) {
+    stage.innerHTML = `
+      <div style="text-align:center; padding:34px;">
+        <div style="font-size:3.5rem;">🔤</div>
+        <h2 style="color:#1d4ed8; margin:10px 0;">Все слова собраны! +30 ⭐</h2>
+        <button class="action-btn" onclick="loadGame(16)">Следующая игра ➡️</button>
+      </div>
+    `;
+    return;
+  }
+  const item = scrambleWords[scrIdx];
+  const letters = item.word.split('').sort(() => Math.random() - 0.5);
+  scrChosen = [];
+
+  stage.innerHTML = `
+    <div class="stage-header">
+      <div class="stage-title">16. Собери слово из букв (${scrIdx + 1}/3)</div>
+    </div>
+    <div class="question-box">Подсказка: <b>${item.hint}</b></div>
+    <div class="answer-zone" id="scrZone"></div>
+    <div class="word-bank">
+      ${letters.map((ch, i) => `<button class="chip" id="sc_${i}" onclick="pickLetter('${ch}', 'sc_${i}')">${ch}</button>`).join('')}
+    </div>
+    <button class="action-btn" onclick="checkScramble(${gameIdx})">Проверить ✅</button>
+    <button class="speak-btn" style="margin-left:10px;" onclick="renderScrambleGame(${gameIdx})">Сбросить 🔄</button>
+  `;
+}
+
+function pickLetter(ch, id) {
+  document.getElementById(id).style.display = 'none';
+  scrChosen.push(ch);
+  document.getElementById('scrZone').innerHTML = scrChosen.map(c => `<span class="chip">${c}</span>`).join('');
+}
+
+function checkScramble(gameIdx) {
+  const target = scrambleWords[scrIdx].word;
+  if (scrChosen.join('') === target) {
+    sfxWin();
+    speak(target);
+    addStars(gameIdx, 10);
+    scrIdx++;
+    setTimeout(() => renderScrambleGame(gameIdx), 800);
+  } else {
+    sfxWrong();
+    alert('Буквы стоят не по порядку. Нажми «Сбросить» и попробуй снова!');
+  }
+}
+
+function loadGame(idx, keepStep = false) {
+  currentGame = idx;
+  if (!keepStep) { qStep = 0; sentIdx = 0; scrIdx = 0; }
+  renderMenu();
+
+  if (idx === 0) {
+    renderQuiz(0, '1. Yes or No? (Упр. 1, стр. 80)', [
+      { prompt: '1. England is in the UK.', speakText: 'England is in the UK.', options: ['Yes ✅', 'No ❌'], correct: 0 },
+      { prompt: '2. There are four colours in the flag.', speakText: 'There are four colours in the flag.', options: ['Yes ✅', 'No ❌ (три цвета: red, white, blue)'], correct: 1 },
+      { prompt: '3. The tiger is the national animal.', speakText: 'The tiger is the national animal.', options: ['Yes ✅', 'No ❌ (нац. животное — lion)'], correct: 1 },
+      { prompt: '4. The head of the country is the president.', speakText: 'The head of the country is the president.', options: ['Yes ✅', 'No ❌ (глава страны — the king)'], correct: 1 }
+    ]);
+  } else if (idx === 1) {
+    renderQuiz(1, '2. Достопримечательности Лондона (Упр. 2, стр. 80)', [
+      { prompt: '🎡 Огромное колесо обозрения (картинка 3):', speakText: 'the London Eye', options: ['A. the London Eye', 'B. London Zoo', 'C. Buckingham Palace'], correct: 0 },
+      { prompt: '🦁 Зоопарк с жирафами и львами (картинка 1):', speakText: 'London Zoo', options: ['A. the London Eye', 'B. London Zoo', 'C. Buckingham Palace'], correct: 1 },
+      { prompt: '🏰 Королевский дворец в Лондоне (картинка 2):', speakText: 'Buckingham Palace', options: ['A. the London Eye', 'B. London Zoo', 'C. Buckingham Palace'], correct: 2 }
+    ]);
+  } else if (idx === 2) {
+    renderQuiz(2, '3. Вопросы о России (Упр. 1, стр. 81)', [
+      { prompt: '1. What is the capital of Russia?', speakText: 'What is the capital of Russia?', options: ['Moscow', 'London', 'Sochi'], correct: 0 },
+      { prompt: '2. What is the name of Russia’s national holiday?', speakText: 'What is the name of Russia’s national holiday?', options: ['Russia Day (12 June)', 'May Day', 'New Year'], correct: 0 },
+      { prompt: '3. What is the official language of Russia?', speakText: 'What is the official language of Russia?', options: ['English', 'Russian', 'German'], correct: 1 },
+      { prompt: '4. How many time zones are there in Russia?', speakText: 'How many time zones are there in Russia?', options: ['4', '8', '11'], correct: 2 }
+    ]);
+  } else if (idx === 3) {
+    renderMemoryGame(3, '4. Карточки Memory 1', [
+      { id: 1, text: '🇬🇧 The UK' }, { id: 1, text: 'Великобритания' },
+      { id: 2, text: '🦁 Lion' }, { id: 2, text: 'Животное UK' },
+      { id: 3, text: '🇷🇺 Moscow' }, { id: 3, text: 'Столица России' },
+      { id: 4, text: '🕒 11 time zones' }, { id: 4, text: '11 часовых поясов' },
+      { id: 5, text: '🎡 London Eye' }, { id: 5, text: 'Колесо обозрения' },
+      { id: 6, text: '📅 12 June' }, { id: 6, text: 'День России' }
+    ]);
+  } else if (idx === 4) {
+    renderQuiz(4, '5. Страны в составе UK', [
+      { prompt: 'Сколько стран входит в состав The United Kingdom?', speakText: 'There are four countries in the UK', options: ['Four (4)', 'Three (3)', 'Five (5)'], correct: 0 },
+      { prompt: 'Какая из этих стран НЕ входит в состав UK?', speakText: 'Which country is not in the UK?', options: ['Scotland', 'Wales', 'Spain'], correct: 2 },
+      { prompt: 'Как называется флаг Великобритании?', speakText: 'Union Jack', options: ['Union Jack', 'Big Ben', 'London Eye'], correct: 0 }
+    ]);
+  } else if (idx === 5) {
+    renderSentenceGame(5, '6. Собери фразу 1', [
+      { ru: 'Столица России — Москва.', words: ['Moscow', 'is', 'the', 'capital', 'city', 'of', 'Russia.'] },
+      { ru: 'В Соединённом Королевстве четыре страны.', words: ['There', 'are', 'four', 'countries', 'in', 'the', 'UK.'] },
+      { ru: 'Национальное животное — лев.', words: ['The', 'national', 'animal', 'is', 'a', 'lion.'] }
+    ]);
+  } else if (idx === 6) {
+    renderQuiz(6, '7. Спорт в Великобритании', [
+      { prompt: 'Как в тексте со стр. 80 называется футбол?', speakText: 'soccer', options: ['soccer', 'cricket', 'rugby'], correct: 0 },
+      { prompt: 'Какие 4 вида спорта любят жители UK по тексту?', speakText: 'soccer, rugby, cricket and golf', options: ['soccer, rugby, cricket and golf', 'hockey, tennis, golf and chess', 'swimming, boxing, running and golf'], correct: 0 },
+      { prompt: 'Игра с клюшкой и маленьким мячом на поле с лунками:', speakText: 'golf', options: ['golf', 'rugby', 'soccer'], correct: 0 }
+    ]);
+  } else if (idx === 7) {
+    renderQuiz(7, '8. Блиц-сравнение: UK vs Russia', [
+      { prompt: 'В какой стране 11 часовых поясов (11 time zones)?', speakText: 'Russia', options: ['🇷🇺 Russia', '🇬🇧 The UK'], correct: 0 },
+      { prompt: 'В какой стране глава государства — король (the king)?', speakText: 'The UK', options: ['🇬🇧 The UK', '🇷🇺 Russia'], correct: 0 },
+      { prompt: 'Какая страна празднует национальный день 12 июня?', speakText: 'Russia', options: ['🇷🇺 Russia', '🇬🇧 The UK'], correct: 0 }
+    ]);
+  } else if (idx === 8) {
+    renderQuiz(8, '9. Аудио-угадайка 1', [
+      { prompt: '🔊 Нажми «Озвучить» и выбери перевод:', speakText: 'Buckingham Palace', options: ['Букингемский дворец', 'Лондонский зоопарк', 'Красная площадь'], correct: 0 },
+      { prompt: '🔊 Послушай слово и выбери перевод:', speakText: 'National Holiday', options: ['Национальный праздник', 'Национальное животное', 'Часовой пояс'], correct: 0 },
+      { prompt: '🔊 Послушай слово и выбери перевод:', speakText: 'Northern Ireland', options: ['Северная Ирландия', 'Шотландия', 'Англия'], correct: 0 }
+    ]);
+  } else if (idx === 9) {
+    renderQuiz(9, '10. Экзамен гида', [
+      { prompt: 'Какие три цвета на флаге Великобритании?', speakText: 'Red, white and blue', options: ['Red, white and blue', 'Red, yellow and green', 'White, blue and black'], correct: 0 },
+      { prompt: 'Как сказать по-английски «столица»?', speakText: 'capital city', options: ['capital city', 'official language', 'national animal'], correct: 0 },
+      { prompt: 'Кто изображён как национальное животное UK?', speakText: 'A lion', options: ['A lion (Лев)', 'A bear (Медведь)', 'A tiger (Тигр)'], correct: 0 }
+    ]);
+  } else if (idx === 10) {
+    renderQuiz(10, '11. Вставь пропущенное слово (UK)', [
+      { prompt: 'The national flag is red, white and ___ .', speakText: 'The national flag is red, white and blue.', options: ['blue', 'green', 'yellow'], correct: 0 },
+      { prompt: 'The head of the country is the ___ .', speakText: 'The head of the country is the king.', options: ['king', 'president', 'doctor'], correct: 0 },
+      { prompt: 'People enjoy playing soccer, rugby, cricket and ___ .', speakText: 'People enjoy playing soccer, rugby, cricket and golf.', options: ['golf', 'tennis', 'hockey'], correct: 0 }
+    ]);
+  } else if (idx === 11) {
+    renderQuiz(11, '12. Вставь пропущенное слово (Russia)', [
+      { prompt: 'Official Language of Russia: ___ .', speakText: 'Russian', options: ['Russian', 'English', 'Spanish'], correct: 0 },
+      { prompt: 'National Holiday: 12 ___ (Russia Day).', speakText: 'twelve June', options: ['June', 'May', 'July'], correct: 0 },
+      { prompt: 'Time Zones in Russia: ___ .', speakText: 'eleven', options: ['11', '7', '9'], correct: 0 }
+    ]);
+  } else if (idx === 12) {
+    renderQuiz(12, '13. Найди лишнее слово (Odd One Out)', [
+      { prompt: 'Какое слово лишнее в списке частей UK?', speakText: 'England, Scotland, Wales, Moscow', options: ['Moscow', 'Scotland', 'Wales'], correct: 0 },
+      { prompt: 'Какое слово лишнее среди цветов флага UK?', speakText: 'red, white, blue, green', options: ['green', 'red', 'white'], correct: 0 },
+      { prompt: 'Что НЕ находится в Лондоне?', speakText: 'Red Square', options: ['Red Square (Красная площадь)', 'The London Eye', 'Buckingham Palace'], correct: 0 }
+    ]);
+  } else if (idx === 13) {
+    renderMemoryGame(13, '14. Карточки Memory 2', [
+      { id: 1, text: '🏰 Buckingham Palace' }, { id: 1, text: 'Букингемский дворец' },
+      { id: 2, text: '👑 King' }, { id: 2, text: 'Король' },
+      { id: 3, text: '🗣️ Official language' }, { id: 3, text: 'Официальный язык' },
+      { id: 4, text: '🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland' }, { id: 4, text: 'Шотландия' },
+      { id: 5, text: '🏴󠁧󠁢󠁷󠁬󠁳󠁿 Wales' }, { id: 5, text: 'Уэльс' },
+      { id: 6, text: '🏏 Cricket' }, { id: 6, text: 'Крикет' }
+    ]);
+  } else if (idx === 14) {
+    renderSentenceGame(14, '15. Собери фразу 2', [
+      { ru: 'Глава страны — король.', words: ['The', 'head', 'of', 'the', 'country', 'is', 'the', 'king.'] },
+      { ru: 'Официальный язык России — русский.', words: ['The', 'official', 'language', 'of', 'Russia', 'is', 'Russian.'] },
+      { ru: 'В России одиннадцать часовых поясов.', words: ['There', 'are', 'eleven', 'time', 'zones', 'in', 'Russia.'] }
+    ]);
+  } else if (idx === 15) {
+    renderScrambleGame(15);
+  } else if (idx === 16) {
+    renderQuiz(16, '17. Верю — не верю (True or False)', [
+      { prompt: 'Wales is in the United Kingdom.', speakText: 'Wales is in the United Kingdom.', options: ['True (Правда) ✅', 'False (Неправда) ❌'], correct: 0 },
+      { prompt: 'Russia Day is on 12 May.', speakText: 'Russia Day is on twelve May.', options: ['True (Правда) ✅', 'False (12 June) ❌'], correct: 1 },
+      { prompt: 'London Zoo is in London.', speakText: 'London Zoo is in London.', options: ['True (Правда) ✅', 'False (Неправда) ❌'], correct: 0 }
+    ]);
+  } else if (idx === 17) {
+    renderQuiz(17, '18. Переводчик (RU → EN)', [
+      { prompt: 'Как перевести «Соединённое Королевство»?', speakText: 'The United Kingdom', options: ['The United Kingdom', 'The United States', 'The Russian Federation'], correct: 0 },
+      { prompt: 'Как перевести «Национальный праздник»?', speakText: 'National Holiday', options: ['National Holiday', 'Capital City', 'Time Zone'], correct: 0 },
+      { prompt: 'Как перевести «Лондонский зоопарк»?', speakText: 'London Zoo', options: ['London Zoo', 'London Eye', 'London Bridge'], correct: 0 }
+    ]);
+  } else if (idx === 18) {
+    renderQuiz(18, '19. Аудио-угадайка 2', [
+      { prompt: '🔊 Нажми «Озвучить» и выбери перевод:', speakText: 'Union Jack', options: ['Флаг Великобритании', 'Колесо обозрения', 'День России'], correct: 0 },
+      { prompt: '🔊 Послушай слово и выбери перевод:', speakText: 'Eleven time zones', options: ['11 часовых поясов', '4 страны', '3 цвета'], correct: 0 },
+      { prompt: '🔊 Послушай слово и выбери перевод:', speakText: 'Soccer and rugby', options: ['Футбол и регби', 'Крикет и гольф', 'Теннис и шахматы'], correct: 0 }
+    ]);
+  } else if (idx === 19) {
+    renderQuiz(19, '20. Супер-финал по стр. 80–81', [
+      { prompt: 'Какой город является столицей России (Capital City)?', speakText: 'Moscow', options: ['Moscow', 'London', 'Edinburgh'], correct: 0 },
+      { prompt: 'Сколько стран объединяет UK?', speakText: 'Four', options: ['4 (England, Scotland, Wales, Northern Ireland)', '2 (England and Scotland)', '3 (England, Wales, Ireland)'], correct: 0 },
+      { prompt: 'Как по-английски называется «День России»?', speakText: 'Russia Day', options: ['Russia Day', 'Moscow Day', 'Union Day'], correct: 0 }
+    ]);
+  }
+}
+
+updateTopUI();
+loadGame(0);
+</script>
+</body>
+</html>
